@@ -1,0 +1,45 @@
+name: Verify portfolio on Ubuntu
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify scripts on a hosted Ubuntu lab machine
+        run: |
+          set -euo pipefail
+          chmod +x Linux/collect.sh ShellScripts/*.sh
+          sudo unshare --fork --pid --mount-proc runuser -u "$(id -un)" -- env HOME="$HOME" LAB_ENVIRONMENT='GitHub-hosted Ubuntu runner (remote lab demonstration)' ./Linux/collect.sh
+          ./ShellScripts/sysinfo.sh | tee ShellScripts/sysinfo_output.txt
+          if ./ShellScripts/backup.sh || ./ShellScripts/backup.sh /missing-lab-folder; then exit 1; fi
+          ./ShellScripts/backup.sh "$PWD" | tee /tmp/portfolio-backup-result
+          tar -tzf "$HOME"/DeveloperPortfolio_Backups/*.tar.gz > /tmp/portfolio-backup-index
+          grep -q 'ShellScripts/sysinfo.sh' /tmp/portfolio-backup-index
+          python3 API/profile_summary.py
+          jq '{name:.name, repos:.public_repos, followers:.followers, joined:.created_at}' API/github_profile.json
+          jq length API/sample_posts.json
+      - name: Export resume and capture demonstration evidence
+        run: |
+          set -euo pipefail
+          mkdir -p Screenshots
+          google-chrome --headless --no-sandbox --disable-dev-shm-usage --no-pdf-header-footer --print-to-pdf="$PWD/Portfolio/resume.pdf" "file://$PWD/Portfolio/resume.html"
+          test -s Portfolio/resume.pdf
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xterm imagemagick poppler-utils
+          pdfinfo Portfolio/resume.pdf | grep -Eq '^Pages: +1$'
+          xvfb-run -a -s '-screen 0 1100x440x24' bash -c 'xterm -geometry 110x16+10+10 -title "Vanshika | Ubuntu backup verification" -fa Monospace -fs 12 -bg black -fg white -e bash -c "echo GitHub-hosted Ubuntu lab; echo; echo Run: ./ShellScripts/backup.sh DeveloperPortfolio; cat /tmp/portfolio-backup-result; echo; echo Archive contents verified:; grep ShellScripts/sysinfo.sh /tmp/portfolio-backup-index; sleep 12" & sleep 3; import -window root Screenshots/backup_demo.png; wait'
+          google-chrome --headless --no-sandbox --disable-dev-shm-usage --hide-scrollbars --window-size=1450,1050 --virtual-time-budget=6000 --dump-dom 'https://github.com/vanshikaa5772-ai' > /tmp/portfolio-profile.html
+          grep -q 'K.R. Mangalam University' /tmp/portfolio-profile.html
+          google-chrome --headless --no-sandbox --disable-dev-shm-usage --hide-scrollbars --window-size=1450,1050 --virtual-time-budget=6000 --screenshot="$PWD/Screenshots/github_profile.png" 'https://github.com/vanshikaa5772-ai'
+      - name: Save verified outputs to the repository
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add Linux ShellScripts Portfolio/resume.pdf Screenshots
+          git diff --cached --quiet || git commit -m 'test: record hosted Ubuntu run and export portfolio evidence'
+          git push
