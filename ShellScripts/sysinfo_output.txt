@@ -1,0 +1,11 @@
+System report | Vanshika | 2601410050 | Fri Dec  4 14:48:34 UTC 2026
+CPU model: AMD EPYC 7763 64-Core Processor
+Physical cores: 2
+Memory total: 15Gi | used: 888Mi
+
+Top 3 processes by CPU (percent, PID, command)
+60.2    2228 Runner.Worker
+24.8    2203 Runner.Listener
+20.3       1 systemd
+
+Report generated successfully.

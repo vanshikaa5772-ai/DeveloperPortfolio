@@ -1,0 +1,46 @@
+
+$ ls -la ~
+total 60
+drwxr-x---  11 runner runner 4096 Dec  4 14:48 .
+drwxr-xr-x+  5 root   root   4096 Nov 29 22:14 ..
+-rw-r--r--   1 runner runner  220 Feb 13  2026 .bash_logout
+-rw-r--r--   1 runner runner   67 Nov 29 21:33 .bash_profile
+-rw-r--r--   1 runner runner 3771 Feb 13  2026 .bashrc
+drwxr-xr-x   3 runner runner 4096 Nov 29 21:36 .cargo
+drwxr-xr-x   2 runner runner 4096 Nov 29 21:35 .composer
+drwxr-xr-x   3 runner runner 4096 Nov 29 21:10 .config
+drwxr-xr-x   2 runner docker 4096 Nov 29 22:16 .docker
+drwxr-xr-x   3 runner runner 4096 Nov 29 21:22 .dotnet
+lrwxrwxrwx   1 runner runner   17 Nov 29 21:30 .ghcup -> /usr/local/.ghcup
+drwxr-xr-x   5 runner runner 4096 Nov 29 21:33 .nvm
+-rw-r--r--   1 runner runner  807 Feb 13  2026 .profile
+drwxr-xr-x   6 runner runner 4096 Nov 29 21:36 .rustup
+drwxr-xr-x   3 runner runner 4096 Dec  4 14:48 actions-runner
+drwxr-xr-x   6 runner runner 4096 Dec  4 14:48 work
+
+$ ps aux | head -10
+USER         PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND
+root           1  0.0  0.0  11268  4568 ?        S    14:48   0:00 runuser -u runner -- env HOME=/home/runner LAB_ENVIRONMENT=GitHub-hosted Ubuntu runner (remote lab demonstration) ./Linux/collect.sh
+runner         2  0.0  0.0   7960  3732 ?        S    14:48   0:00 bash ./Linux/collect.sh
+runner         4  0.0  0.0   6516  3868 ?        R    14:48   0:00 ps aux
+runner         5  0.0  0.0  17592  7588 ?        S    14:48   0:00 head -10
+
+$ df -h
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G   58G   87G  40% /
+tmpfs           7.9G     0  7.9G   0% /dev/shm
+efivarfs        128M   32K  128M   1% /sys/firmware/efi/efivars
+tmpfs           3.2G 1012K  3.2G   1% /run
+none            1.0M     0  1.0M   0% /run/credentials/systemd-journald.service
+none            1.0M     0  1.0M   0% /run/credentials/systemd-resolved.service
+none            1.0M     0  1.0M   0% /run/credentials/systemd-networkd.service
+tmpfs           1.6G  8.0K  1.6G   1% /run/user/1001
+none            1.0M     0  1.0M   0% /run/credentials/getty@tty1.service
+none            1.0M     0  1.0M   0% /run/credentials/serial-getty@ttyS0.service
+/dev/sda13      989M   84M  838M  10% /boot
+/dev/sda15      105M  6.3M   99M   7% /boot/efi
+
+$ free -h
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       888Mi        14Gi        42Mi       857Mi        14Gi
+Swap:          3.0Gi          0B       3.0Gi

@@ -1,13 +1,13 @@
 # Workstation profile
 
-Record the values seen on the Linux workstation used for the live evaluation.
+Capture environment: GitHub-hosted Ubuntu runner (remote lab demonstration). Hardware values are those exposed to this Linux session.
 
 | Component | Specification |
 | --- | --- |
-| CPU model and physical cores | Pending workstation run: lscpu |
-| Total and available memory | Pending workstation run: free -h |
-| Primary storage capacity and medium | Pending workstation run: lsblk -d -o NAME,SIZE,ROTA,MODEL. Confirm the host drive type if virtualised. |
-| Operating system and kernel | Pending workstation run: cat /etc/os-release and uname -a |
+| CPU model and physical cores | AMD EPYC 7763 64-Core Processor; 2 cores |
+| Total and available memory | 15Gi total, 14Gi available |
+| Primary storage | /dev/sda 150G rotational |
+| Operating system and kernel | Ubuntu 26.04.1 LTS; kernel 7.0.0-1020-azure |
 
 ## Binary Number Representation
 
