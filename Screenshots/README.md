@@ -1,6 +1,6 @@
 # Live evaluation
 
-The [backup demonstration](backup_demo.png) was captured after running the script and opening its archive on a GitHub-hosted Ubuntu machine. The [GitHub profile screenshot](github_profile.png) shows Vanshika’s public profile. The LinkedIn profile screenshot is pending.
+The [backup demonstration](backup_demo.png) was captured after running the script and opening its archive on a GitHub-hosted Ubuntu machine. The [GitHub profile screenshot](github_profile.png) shows Vanshika’s public profile. The [LinkedIn profile screenshot](linkedin_profile.png) shows the university and technical headline.
 
 ## Reproduce on the evaluation workstation
 
